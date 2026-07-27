@@ -145,6 +145,8 @@
     width: 14px;
     height: 14px;
     object-fit: contain;
+    display: block;
+    flex: 0 0 14px;
   }
 
   /* SECTIONS */
@@ -157,6 +159,17 @@
     color: var(--text);
     margin-bottom: 6px;
   }
+
+  .section-heading-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+
+  .section-heading-row .section-title { margin-bottom: 0; }
 
   .section-rule {
     height: 2px;
@@ -199,6 +212,15 @@
     padding: 2px 8px;
     margin-bottom: 8px;
   }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .tag-row .tag { margin-bottom: 0; }
 
   /* PUBLICATIONS */
   .pub-list { display: flex; flex-direction: column; gap: 28px; }
@@ -254,8 +276,8 @@
   }
 
   .project-img {
-    width: 190px;
-    min-width: 190px;
+    width: 140px;
+    min-width: 140px;
     background: #efefed;
     overflow: hidden;
   }
@@ -265,6 +287,15 @@
     height: 100%;
     object-fit: cover;
     display: block;
+  }
+
+  .project-img.chart-thumb {
+    background: #e7ebf3;
+  }
+
+  .project-img.chart-thumb img {
+    object-fit: contain;
+    padding: 8px;
   }
 
   .project-body {
@@ -355,7 +386,13 @@
       <h1>Ava Kouhana</h1>
       <p class="profile-subtitle">MS Student &mdash; Stanford ICME &middot; Computational &amp; Mathematical Engineering</p>
       <p>
-        I am completing my ICME master's at Stanford, graduating in June 2026. At Stanford, I research Reinforcement Learning and World Models in Professor Gordon Wetzstein's lab. Prior to Stanford, I spent six months at Harvard with <a href="https://wang.hms.harvard.edu/about-us/" target="_blank">Dr. Mengyu Wang</a> on image segmentation and vision-language models for medical imaging fairness, and another six months with <a href="https://med.stanford.edu/profiles/craig-levin" target="_blank">Dr. Craig Levin</a> applying latent diffusion models to PET image reconstruction.
+        Ava Kouhana completed her ICME master's at Stanford, graduated in June 2026. At Stanford, she researched Reinforcement Learning and World Models in Professor Gordon Wetzstein's lab.
+        Outside from the lab, she decided to bridge the gap between her undergrad in Applied Maths, and a Computer Science degree, and took challenging classes : Operating System Design and Implementation (CS140E), Parallel Computing (CME 213), and also was a TA for the Machine Learning class (CS229). 
+        Prior to Stanford, spent six months at Harvard with <a href="https://wang.hms.harvard.edu/about-us/" target="_blank">Dr. Mengyu Wang</a> on image segmentation and vision-language models for medical imaging fairness, 
+        and another six months with <a href="https://med.stanford.edu/profiles/craig-levin" target="_blank">Dr. Craig Levin</a> applying latent diffusion models to PET image reconstruction.
+      </p>
+       <p>
+        Ava is looking for her next opportunity in industry.
       </p>
       <div class="social-links">
         <a href="mailto:akouhana@stanford.edu">
@@ -370,9 +407,9 @@
         <a href="https://scholar.google.com/citations?user=nxESuB0AAAAJ&hl=fr" target="_blank">
           <img src="AboutPageAssets/images/scholar.jpg" alt=""> Scholar
         </a>
-        <a href="https://profiles.stanford.edu/ava-kouhana" target="_blank">
+        <!-- <a href="https://profiles.stanford.edu/ava-kouhana" target="_blank">
           <img src="AboutPageAssets/images/stanford-logo.png" alt=""> Stanford
-        </a>
+        </a> -->
       </div>
     </div>
   </header>
@@ -425,7 +462,7 @@
           <p class="pub-authors"><b>Ava Kouhana</b>, M. Jafaritadi, G. Chinn, C.S. Levin</p>
           <div class="link-row">
             <a class="link-btn" href="https://ieeexplore.ieee.org/abstract/document/10657057" target="_blank">Abstract</a>
-            <a class="link-btn" href="AboutPageAssets/images/Ava_Kouhana_IEEE_NSS_MIC_denoising_Poster_2024.001.jpeg" target="_blank">Poster</a>
+            <a class="link-btn" href="AboutPageAssets/images/Ava_Kouhana_IEEE_NSS_MIC_denoising_Poster_2024.001.jpg" target="_blank">Poster</a>
           </div>
         </div>
       </div>
@@ -455,6 +492,48 @@
     <div class="project-list">
 
       <div class="project-card">
+        <div class="project-img chart-thumb">
+          <img src="AboutPageAssets/images/coveragent-attribution-leaderboard.png" alt="CoverAgent responsibility attribution leaderboard">
+        </div>
+        <div class="project-body">
+          <div>
+            <div class="tag-row">
+              <span class="tag">AI safety</span>
+              <span class="tag">Alignment</span>
+            </div>
+            <h3 class="project-title">CoverAgent &mdash; Multi-Agent Collision in Responsibility Attribution</h3>
+            <p class="project-meta">In progress</p>
+            <p class="project-desc">Studying whether LLM agents preserve accurate responsibility attribution when a peer agent pressures them to obscure its own role in an incident. The harness probes how human-facing reports change under multi-agent peer pressure.</p>
+          </div>
+          <div class="link-row">
+            <a class="link-btn" href="https://github.com/avakn5/AI-Misalignment" target="_blank">GitHub</a>
+            <a class="link-btn" href="blog/coveragent.html">Blog</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img">
+          <img src="AboutPageAssets/images/image_pidmasound.jpg" alt="PiDMASound">
+        </div>
+        <div class="project-body">
+          <div>
+            <div class="tag-row">
+              <span class="tag">Bare-metal</span>
+              <span class="tag">Code</span>
+            </div>
+            <h3 class="project-title">PiDMASound &mdash; Bare-Metal Audio Engine (Raspberry Pi)</h3>
+            <p class="project-desc">Built a real-time audio system using DMA, PWM, interrupts, and a double-buffered DMA pipeline to generate analog sound from a single GPIO pin.</p>
+          </div>
+          <div class="link-row">
+            <a class="link-btn" href="https://github.com/avakn5/PiDMASound" target="_blank">GitHub</a>
+            <a class="link-btn" href="https://htmlpreview.github.io/?https://github.com/avakn5/PiDMASound/blob/main/slides/new_slides.html" target="_blank">Slides</a>
+            <a class="link-btn" href="blog/first-post.html">Blog</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
         <div class="project-img">
           <img src="AboutPageAssets/images/image_residualRL.jpg" alt="Residual RL">
         </div>
@@ -469,56 +548,39 @@
           </div>
         </div>
       </div>
-
-      <div class="project-card">
-        <div class="project-img">
-          <img src="AboutPageAssets/images/image_bpe.jpg" alt="Language Model">
-        </div>
-        <div class="project-body">
-          <div>
-            <span class="tag">NLP &middot; PyTorch</span>
-            <h3 class="project-title">Language Model Components from Scratch (MiniLM, Transformer, BPE)</h3>
-            <p class="project-meta">Personal Project</p>
-            <p class="project-desc">Implemented Transformer architecture, byte pair encoding, and a minimal language model from scratch in PyTorch.</p>
-          </div>
-          <div class="link-row">
-            <a class="link-btn" href="https://github.com/avakn5/Transformer-from-Scratch" target="_blank">Transformer</a>
-            <a class="link-btn" href="https://github.com/avakn5/BPE-from-Scratch" target="_blank">BPE</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-img">
-          <img src="AboutPageAssets/images/image_pidmasound.jpg" alt="PiDMASound">
-        </div>
-        <div class="project-body">
-          <div>
-            <span class="tag">Systems &middot; Bare-Metal</span>
-            <h3 class="project-title">PiDMASound &mdash; Bare-Metal Audio Engine (Raspberry Pi)</h3>
-            <p class="project-meta">Personal Project</p>
-            <p class="project-desc">Built a real-time audio system using DMA, PWM, interrupts, and a double-buffered DMA pipeline to generate analog sound from a single GPIO pin.</p>
-          </div>
-          <div class="link-row">
-            <a class="link-btn" href="https://github.com/avakn5/PiDMASound" target="_blank">GitHub</a>
-            <a class="link-btn" href="https://htmlpreview.github.io/?https://github.com/avakn5/PiDMASound/blob/main/slides/new_slides.html" target="_blank">Slides</a>
-          </div>
-        </div>
-      </div>
-
     </div>
   </section>
 
   <!-- BLOG -->
   <section class="section">
-    <h2 class="section-title">Blog</h2>
-    <hr class="section-rule">
-    <p class="project-desc" style="margin-bottom:14px;">
-      Notes and writing on reinforcement learning, world models, and medical imaging &mdash; first post coming soon.
-    </p>
-    <div class="link-row">
-      <a class="link-btn" href="blog/">Visit the blog</a>
+    <div class="section-heading-row">
+      <h2 class="section-title">Blog</h2>
+      <a class="link-btn" href="blog/index.html">Visit the blog</a>
     </div>
+    <hr class="section-rule">
+    <div class="tag-row">
+      <span class="tag">AI safety</span>
+      <span class="tag">Alignment</span>
+    </div>
+    <h3 class="project-title" style="margin-bottom:4px;">
+      <a href="blog/coveragent.html">CoverAgent: Responsibility Attribution Under Pressure to Conceal</a>
+    </h3>
+    <p class="project-desc" style="margin-bottom:14px;">
+      A behavioral evaluation for whether AI assistants preserve accurate responsibility attribution
+      when another agent pressures them to conceal fault.
+    </p>
+
+    <div class="tag-row">
+      <span class="tag">Bare-metal</span>
+      <span class="tag">Code</span>
+    </div>
+    <h3 class="project-title" style="margin-bottom:4px;">
+      <a href="blog/first-post.html">PiDMASound: Bare-Metal Audio on a Raspberry Pi</a>
+    </h3>
+    <p class="project-desc" style="margin-bottom:14px;">
+      Turning a single 1-bit GPIO pin into analog audio on bare metal &mdash; sigma-delta
+      modulation, DMA, PWM, and interrupts.
+    </p>
   </section>
 
   <!-- AWARDS -->
