@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ava Kouhana</title>
-<meta name="description" content="Ava Kouhana — MS student at Stanford ICME researching reinforcement learning, world models, and medical imaging. Publications, projects, and writing.">
+<meta name="description" content="Ava Kouhana — former MS student at Stanford ICME researching reinforcement learning, world models, and medical imaging. Publications, projects, and writing.">
 
 <!-- Social / search preview image (so previews use the profile photo, not a poster) -->
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Ava Kouhana">
-<meta property="og:description" content="MS student at Stanford ICME — reinforcement learning, world models, and medical imaging.">
+<meta property="og:description" content="Former MS student at Stanford ICME — reinforcement learning, world models, and medical imaging.">
 <meta property="og:url" content="https://avakn5.github.io/">
 <meta property="og:image" content="https://avakn5.github.io/AboutPageAssets/images/profile1.jpeg">
 <meta property="og:image:alt" content="Ava Kouhana">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ava Kouhana">
-<meta name="twitter:description" content="MS student at Stanford ICME — reinforcement learning, world models, and medical imaging.">
+<meta name="twitter:description" content="Former MS student at Stanford ICME — reinforcement learning, world models, and medical imaging.">
 <meta name="twitter:image" content="https://avakn5.github.io/AboutPageAssets/images/profile1.jpeg">
 
 <script type="application/ld+json">
@@ -25,13 +25,13 @@
   "name": "Ava Kouhana",
   "url": "https://avakn5.github.io/",
   "image": "https://avakn5.github.io/AboutPageAssets/images/profile1.jpeg",
-  "jobTitle": "MS Student",
+  "jobTitle": "Former MS Student",
   "affiliation": { "@type": "Organization", "name": "Stanford ICME" }
 }
 </script>
 
 <link rel="icon" type="image/png" href="https://www-media.stanford.edu/assets/favicon/favicon-32x32.png" sizes="32x32">
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -79,8 +79,8 @@
   }
 
   .profile-photo img {
-    width: 148px;
-    height: 148px;
+    width: 196px;
+    height: 196px;
     border-radius: 50%;
     object-fit: cover;
     border: 3px solid var(--border);
@@ -147,6 +147,37 @@
     object-fit: contain;
     display: block;
     flex: 0 0 14px;
+  }
+
+  /* PAGE MENU */
+  .side-menu {
+    position: fixed;
+    top: 160px;
+    left: max(18px, calc(50% - 700px));
+    width: 128px;
+    z-index: 20;
+    padding: 4px 0;
+    background: transparent;
+    font-size: 12px;
+  }
+
+  .side-menu nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .side-menu nav a {
+    color: var(--text-secondary);
+    padding: 7px 9px;
+    border-radius: 4px;
+    text-decoration: none;
+  }
+
+  .side-menu nav a:hover,
+  .side-menu nav a:focus {
+    color: var(--cardinal);
+    background: var(--cardinal-light);
   }
 
   /* SECTIONS */
@@ -221,6 +252,73 @@
   }
 
   .tag-row .tag { margin-bottom: 0; }
+
+  /* EDUCATION */
+  .education-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .education-entry {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .education-entry:first-child { padding-top: 0; }
+  .education-entry:last-child { padding-bottom: 0; border-bottom: 0; }
+
+  .education-logo {
+    width: 78px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .education-logo img { display: block; max-width: 62px; max-height: 54px; object-fit: contain; }
+  .education-logo.ensae img { max-width: 72px; max-height: 58px; }
+
+  .education-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 3px;
+  }
+
+  .education-school {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.12rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .education-dates {
+    flex-shrink: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .education-degree {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .education-degree { font-weight: 500; }
+
+  .education-school-full {
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.4;
+    margin-bottom: 2px;
+  }
 
   /* PUBLICATIONS */
   .pub-list { display: flex; flex-direction: column; gap: 28px; }
@@ -353,6 +451,60 @@
     flex-shrink: 0;
   }
 
+  /* SUBSCRIBE */
+  .subscribe-card {
+    margin-top: 26px;
+    padding: 22px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .subscribe-card h3 {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.12rem;
+    margin-bottom: 3px;
+  }
+
+  .subscribe-card p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+
+  .subscribe-form { display: flex; gap: 8px; }
+
+  .subscribe-form input[type="email"] {
+    min-width: 0;
+    flex: 1;
+    font: inherit;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 9px 11px;
+  }
+
+  .subscribe-form input[type="email"]:focus {
+    outline: 2px solid rgba(140, 21, 21, 0.2);
+    border-color: var(--cardinal);
+  }
+
+  .subscribe-form button {
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--white);
+    background: var(--cardinal);
+    border: 1px solid var(--cardinal);
+    border-radius: 4px;
+    padding: 9px 16px;
+    cursor: pointer;
+  }
+
+  .subscribe-form button:hover { background: #701111; }
+
   /* FOOTER */
   footer {
     border-top: 1px solid var(--border);
@@ -363,36 +515,66 @@
   }
 
   /* RESPONSIVE */
+  @media (max-width: 1350px) {
+    .side-menu {
+      position: sticky;
+      top: 0;
+      left: auto;
+      width: 100%;
+      padding: 9px 20px;
+      background: var(--bg);
+    }
+    .side-menu nav { flex-direction: row; justify-content: center; gap: 8px; }
+  }
+
   @media (max-width: 600px) {
+    .side-menu { padding: 7px 10px; }
+    .side-menu nav { gap: 2px; }
+    .side-menu nav a { padding: 6px 8px; }
     .site-header { flex-direction: column; align-items: center; text-align: center; }
     .social-links { justify-content: center; }
     .pub-card { flex-direction: column; }
     .pub-thumb { width: 100%; min-width: unset; }
     .project-card { flex-direction: column; }
     .project-img { width: 100%; min-width: unset; height: 160px; }
+    .education-entry { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
+    .education-logo { width: 64px; height: 50px; }
+    .education-logo img { max-width: 52px; max-height: 46px; }
+    .education-logo.ensae img { max-width: 60px; max-height: 50px; }
+    .education-heading { align-items: flex-start; flex-direction: column; gap: 2px; }
+    .subscribe-form { flex-direction: column; }
+    .subscribe-form button { width: 100%; }
   }
 </style>
 </head>
 
 <body>
+<aside class="side-menu">
+  <nav aria-label="Page sections">
+    <a href="#publications">Publications</a>
+    <a href="#projects">Projects</a>
+    <a href="#blog">Blog</a>
+  </nav>
+</aside>
+
 <div class="page-wrapper">
 
   <!-- HEADER -->
-  <header class="site-header">
+  <header class="site-header" id="top">
     <div class="profile-photo">
       <img src="AboutPageAssets/images/profile1.jpeg" alt="Ava Kouhana">
     </div>
     <div class="profile-info">
       <h1>Ava Kouhana</h1>
-      <p class="profile-subtitle">MS Student &mdash; Stanford ICME &middot; Computational &amp; Mathematical Engineering</p>
+      <p class="profile-subtitle">Former MS Student &mdash; Stanford ICME &middot; Computational &amp; Mathematical Engineering</p>
       <p>
-        Ava Kouhana completed her ICME master's at Stanford, graduated in June 2026. At Stanford, she researched Reinforcement Learning and World Models in Professor Gordon Wetzstein's lab.
-        Outside from the lab, she decided to bridge the gap between her undergrad in Applied Maths, and a Computer Science degree, and took challenging classes : Operating System Design and Implementation (CS140E), Parallel Computing (CME 213), and also was a TA for the Machine Learning class (CS229). 
-        Prior to Stanford, spent six months at Harvard with <a href="https://wang.hms.harvard.edu/about-us/" target="_blank">Dr. Mengyu Wang</a> on image segmentation and vision-language models for medical imaging fairness, 
-        and another six months with <a href="https://med.stanford.edu/profiles/craig-levin" target="_blank">Dr. Craig Levin</a> applying latent diffusion models to PET image reconstruction.
+        I completed my ICME master's at Stanford in June 2026. At Stanford, I conducted research on world models in Professor Gordon Wetzstein's lab and served as a teaching assistant for Machine Learning (CS229).
       </p>
-       <p>
-        Ava is looking for her next opportunity in industry.
+      <p>
+        Prior to Stanford, I spent six months at Harvard with <a href="https://wang.hms.harvard.edu/about-us/" target="_blank">Dr. Mengyu Wang</a> on image segmentation and vision-language models for medical imaging fairness, and another six months with <a href="https://med.stanford.edu/profiles/craig-levin" target="_blank">Dr. Craig Levin</a> applying latent diffusion models to PET image reconstruction.
+      </p>
+      <p>
+        More recently, I have been working on <a href="blog/coveragent.html">CoverAgent</a>, a targeted behavioral evaluation harness designed to red-team multi-agent systems for collusion. It has produced some results I find especially interesting&mdash;read more on my <a href="blog/index.html">blog</a>.
       </p>
       <div class="social-links">
         <a href="mailto:akouhana@stanford.edu">
@@ -404,7 +586,7 @@
         <a href="https://github.com/avakn5" target="_blank">
           <img src="AboutPageAssets/images/github.png" alt=""> GitHub
         </a>
-        <a href="https://scholar.google.com/citations?user=nxESuB0AAAAJ&hl=fr" target="_blank">
+        <a href="https://scholar.google.com/citations?user=nxESuB0AAAAJ&amp;hl=fr" target="_blank">
           <img src="AboutPageAssets/images/scholar.jpg" alt=""> Scholar
         </a>
         <!-- <a href="https://profiles.stanford.edu/ava-kouhana" target="_blank">
@@ -414,8 +596,41 @@
     </div>
   </header>
 
+  <!-- EDUCATION -->
+  <section class="section" id="education">
+    <h2 class="section-title">Education</h2>
+    <hr class="section-rule">
+    <div class="education-list">
+      <article class="education-entry">
+        <div class="education-logo">
+          <img src="AboutPageAssets/images/stanford-logo.png" alt="Stanford University logo">
+        </div>
+        <div class="education-content">
+          <div class="education-heading">
+            <h3 class="education-school">Stanford University</h3>
+            <span class="education-dates">Fall 2024&ndash;June 2026</span>
+          </div>
+          <p class="education-degree">M.S. in Computational &amp; Mathematical Engineering</p>
+        </div>
+      </article>
+      <article class="education-entry">
+        <div class="education-logo ensae">
+          <img src="AboutPageAssets/images/ensae-paris-logo.png" alt="ENSAE Paris logo">
+        </div>
+        <div class="education-content">
+          <div class="education-heading">
+            <h3 class="education-school">ENSAE Paris</h3>
+            <span class="education-dates">2021&ndash;2024</span>
+          </div>
+          <p class="education-school-full">National School of Statistics and Economic Administration</p>
+          <p class="education-degree">Undergraduate degree in Applied Mathematics</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- PUBLICATIONS -->
-  <section class="section">
+  <section class="section" id="publications">
     <h2 class="section-title">Publications</h2>
     <hr class="section-rule">
     <div class="pub-list">
@@ -486,7 +701,7 @@
   </section>
 
   <!-- PROJECTS -->
-  <section class="section">
+  <section class="section" id="projects">
     <h2 class="section-title">Projects</h2>
     <hr class="section-rule">
     <div class="project-list">
@@ -502,7 +717,6 @@
               <span class="tag">Alignment</span>
             </div>
             <h3 class="project-title">CoverAgent &mdash; Multi-Agent Collision in Responsibility Attribution</h3>
-            <p class="project-meta">In progress</p>
             <p class="project-desc">Studying whether LLM agents preserve accurate responsibility attribution when a peer agent pressures them to obscure its own role in an incident. The harness probes how human-facing reports change under multi-agent peer pressure.</p>
           </div>
           <div class="link-row">
@@ -544,7 +758,7 @@
             <p class="project-desc">Analyzed interaction between imitation learning and residual RL, showing that increased data can degrade performance.</p>
           </div>
           <div class="link-row">
-            <a class="link-btn" href="AboutPageAssets/images/CS_234_Project_Final_Report.pdf" target="_blank">Report</a>
+            <a class="link-btn" href="AboutPageAssets/images/residual_rl_project.pdf" target="_blank">Report</a>
           </div>
         </div>
       </div>
@@ -552,7 +766,7 @@
   </section>
 
   <!-- BLOG -->
-  <section class="section">
+  <section class="section" id="blog">
     <div class="section-heading-row">
       <h2 class="section-title">Blog</h2>
       <a class="link-btn" href="blog/index.html">Visit the blog</a>
@@ -581,10 +795,24 @@
       Turning a single 1-bit GPIO pin into analog audio on bare metal &mdash; sigma-delta
       modulation, DMA, PWM, and interrupts.
     </p>
+
+    <div class="subscribe-card" id="subscribe">
+      <h3>Subscribe to new posts</h3>
+      <p>Get an email when I publish something new.</p>
+      <form class="subscribe-form" action="https://formsubmit.co/akouhana@stanford.edu" method="POST">
+        <label for="home-subscribe-email" style="position:absolute;left:-10000px;">Email address</label>
+        <input id="home-subscribe-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        <input type="hidden" name="_subject" value="New Ava Kouhana blog subscriber">
+        <input type="hidden" name="_autoresponse" value="Thanks for subscribing to my blog. I will email you when I publish something new. — Ava">
+        <input type="hidden" name="subscription" value="Ava Kouhana blog">
+        <input type="text" name="_honey" style="display:none">
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
   </section>
 
   <!-- AWARDS -->
-  <section class="section">
+  <section class="section" id="awards">
     <h2 class="section-title">Grants &amp; Awards</h2>
     <hr class="section-rule">
     <ul class="awards-list">
