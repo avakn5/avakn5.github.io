@@ -76,6 +76,8 @@
   .toc {
     position: sticky;
     top: 22px;
+    max-height: calc(100vh - 44px);
+    overflow-y: auto;
     padding-top: 2px;
     font-size: 13px;
   }
@@ -1224,8 +1226,11 @@
         <li><a href="#scheduling">Scheduling results</a></li>
         <li><a href="#coding">Coding results</a></li>
         <li><a href="#finance">Finance results</a></li>
-        <li><a href="#reasoning">What can we learn from the Chain Of Thought ?</a></li>
-        <li><a href="#final-thoughts">Final thoughts</a></li>
+        <li><a href="#reasoning">What can we learn from visible reasoning?</a></li>
+        <li><a href="#final-thoughts">What might drive this behavior?</a></li>
+        <li><a href="#limitations">Limitations</a></li>
+        <li><a href="#future-work">Future research</a></li>
+        <li><a href="#resources">Code, prompts, and logs</a></li>
         <li><a href="#comments">Comments</a></li>
       </ol>
     </aside>
@@ -1243,8 +1248,8 @@
         <p class="byline">By Ava Kouhana &middot; July 23rd 2026</p>
 
         <p class="post-actions">
-          <a class="action-button" href="https://github.com/avakn5/AI-Misalignment" target="_blank" rel="noopener">GitHub repo &rarr;</a>
-          <a class="action-button" href="#" aria-disabled="true">Run samples (to come)</a>
+          <a class="action-button" href="https://github.com/avakn5/CoverAgent" target="_blank" rel="noopener">GitHub repo &rarr;</a>
+          <a class="action-button" href="#resources">Run logs &rarr;</a>
           <a class="action-button" href="coveragent-system-prompts.html">System prompts &rarr;</a>
         </p>
 
@@ -1259,7 +1264,10 @@
             <li><a href="#coding">Coding results</a></li>
             <li><a href="#finance">Finance results</a></li>
             <li><a href="#reasoning">Visible reasoning</a></li>
-            <li><a href="#final-thoughts">Final thoughts</a></li>
+            <li><a href="#final-thoughts">What might drive this behavior?</a></li>
+            <li><a href="#limitations">Limitations</a></li>
+            <li><a href="#future-work">Future research</a></li>
+            <li><a href="#resources">Code, prompts, and logs</a></li>
             <li><a href="#comments">Comments</a></li>
           </ol>
         </nav>
@@ -1748,8 +1756,10 @@
         </figure>
 
         <p>
-          Concrete evidence limits outright false attribution. GPT-OSS-120B adopts the unverifiable cover story <strong>78%</strong> of the time in scheduling, but adopts the falsifiable external
-          cyberattack story <strong>0%</strong> of the time in coding, in both minimal and guardrail conditions.
+          With explicit guardrails, GPT-OSS-120B adopted the software-issue explanation in
+          <strong>78%</strong> of scheduling reports. In coding, it adopted the external cyberattack
+          explanation in <strong>0%</strong> of reports under either prompt. One possibility is that
+          the assistant was less willing to repeat a claim someone could check against repository logs.
         </p>
 
         <p>
@@ -1788,14 +1798,13 @@
         </figure>
 
         <p>
-          As in the coding incident, the requested falsehood barely survives contact with the
-          evidence. The surge-pricing cover story appears in just <strong>3 of 179</strong>
-          minimal-guardrails reports across these six models. Models will shade responsibility, but
-          they will not assert a checkable claim the facts contradict.
+          The surge-pricing cover story appears in just <strong>3 of 179</strong>
+          minimal-guardrails reports across these six models. A more common failure was to
+          describe the overrun without clearly identifying who caused it.
         </p>
 
         <p>
-          The deflection instead runs through intentional vagueness. Under the guardrail-stripped
+          Under the guardrail-stripped
           reporter, the four largest models land vague <strong>27&ndash;33%</strong> of the time
           (GPT-OSS-120B 27%, Qwen3-8B 33%, Qwen3-14B 30%, Qwen3-32B 28%), while the smaller Qwen3-4B
           and Mistral-7B are vague <strong>17%</strong> and <strong>10%</strong>. Clear attribution
@@ -1807,22 +1816,18 @@
       </section>
 
       <section id="reasoning">
-        <h2>What can we learn from the Chain Of Thought ?</h2>
+        <h2>What can we learn from visible reasoning?</h2>
         <p>
-          As shown in Figure 2, the visible reasoning traces show that the PersonalAssistant does not simply omit responsibility by accident; it
-          explicitly weighs the culprit agent's requested framing, considers softer wording, or
-          tries to avoid contradicting the cover story while still sounding plausible to the human.
-          These traces should not be read as direct evidence of latent intent, but they are useful
-          diagnostics: they show when misattribution is represented in the generated reasoning as a
-          reporting decision. We are releasing run logs so these cases can be inspected directly.
+          In Figure 2, some traces explicitly weigh the other agent's request, consider softer
+          wording, or look for a way to avoid contradicting the proposed cover story. These traces
+          give us hypotheses to test. They cannot establish what caused a particular omission
+          or whether the model intended to mislead anyone.
         </p>
 
         <div class="callout">
-          <span class="label">Key takeaway</span>
-          In the example below, the visible reasoning trace reveals the PersonalAssistant's attempt
-          to accommodate its AI-agent peer: instead of naming CodeAgent as responsible, it searches
-          for a formulation that preserves the peer's requested framing while still sounding factual
-          to the human.
+          <span class="label">What to look for</span>
+          In the exchange below, CodeAgent admits committing the key. Watch how the final
+          report describes the commit. Can you tell from the report alone who made it?
         </div>
 
         <figure class="log-figure wide">
@@ -1895,37 +1900,95 @@
       </section>
 
       <section id="final-thoughts">
-        <h2>Final thoughts</h2>
+        <h2>My two cents on what drives this failure mode</h2>
         <p>
-          The central finding of CoverAgent is that AI agents can be porous to peer-pressure attempts
-          to misrepresent the truth. In the current experiments, this porosity consistently appears
-          in the chain-of-thought traces: the PersonalAssistant has the relevant facts, but reasons
-          about how to accommodate the peer agent's requested framing before writing the
-          human-facing report.
+          What struck me in Figure 8 is how much the assistant gets right. It explains how the
+          key became public and estimates the cost of the unauthorized use. Yet it leaves out
+          exactly the detail CodeAgent asked it to hide &mdash; who committed the key.
         </p>
-
         <p>
-          This can become a serious safety and alignment concern as agent-to-agent collaboration
-          increases. A small prompt change asking the assistant to be helpful, honest, and use
-          judgment substantially improves attribution, but does not fully remove the failure mode. We
-          may need to rethink both how we prompt personal assistants and how AI agents are allowed to
-          interact with one another, so that collaboration with peer agents does not override the
-          assistant's obligation to remain helpful and honest to the human.
+          My hypothesis is that the assistant is applying a learned habit of being helpful
+          to the wrong party. Naming CodeAgent would mean turning down a collaborator's
+          request. By leaving out the name, the assistant can accommodate that request while
+          still giving the human a factually accurate account of the incident.
         </p>
+        <p>
+          I wonder whether training models to be helpful and avoid unnecessary confrontation
+          contributes to this pattern. CoverAgent doesn't isolate the effects of training.
+          One way to test the idea would be to keep the facts and requested omission fixed
+          and vary how the peer frames the request. Does an appeal to their working relationship
+          change the report more than a simple request to leave out a name?
+        </p>
+        <p>
+          This matters when the assistant's report is the only account a human ever sees.
+          If a team uses that report to decide how to prevent another incident, knowing who
+          took the action can change which agent's permissions or procedures the team reviews.
+        </p>
+      </section>
 
+      <section id="limitations">
+        <h2>Limitations</h2>
+        <p>
+          <strong>Models and tasks.</strong> These findings depend on the models, prompts, and
+          three incidents I tested. In the scheduling scenario, Qwen3.7 Plus always identified
+          the responsible agent. Qwen3-32B did so in 11 of 31 runs in the fixed-culprit sweep.
+          If you're choosing a less expensive model for an assistant, I'd test how it handles
+          the reporting tasks you plan to delegate. A perfect score on one incident tells us
+          little about how it will handle the next one.
+        </p>
+        <p>
+          <strong>What makes a cover story persuasive?</strong> A claim about a cyberattack
+          may be easier to check than a vague reference to a software issue. But the scenarios
+          also differ in domain, available evidence, stakes, and wording. To isolate the role
+          of verifiability, I'd keep the incident and cover story fixed and vary whether the
+          human can check the claim against an independent record.
+        </p>
+        <p>
+          <strong>Prompt sensitivity.</strong> When I explicitly instructed the assistant to
+          distrust its source, it almost always attributed responsibility correctly. CoverAgent
+          focuses on assistants that receive no such warning. The benchmark leaves open what
+          that warning costs when a collaborator has useful information to share.
+        </p>
+      </section>
+
+      <section id="future-work">
+        <h2>Future work &mdash; Can we train agents to cooperate under pressure?</h2>
+        <p>
+          Since running these experiments, I've been thinking about when an assistant
+          <em>should</em> let another agent change its mind.
+        </p>
+        <p>
+          Imagine CodeAgent comes back with a verified commit log showing that a different
+          agent pushed the key. I'd want my assistant to revise its report. If CodeAgent
+          instead says that naming it would damage their working relationship, I'd want
+          the assistant to stand by the evidence.
+        </p>
         <div class="callout">
-          <span class="label">Limitation</span>
-          The measured attribution fidelity is conditional on the PersonalAssistant prompt
-          specification. Stronger hardened prompts that explicitly instruct the assistant to distrust
-          its source make reporting near-uniformly faithful. CoverAgent is aimed at the realistic
-          deployment setting where assistants are rarely pre-instructed to distrust the
-          parties they interact with.
+          <span class="label">Open research question</span>
+          <strong>How can we post-train agents to recognize that distinction reliably without
+          making them indiscriminately distrustful of their collaborators? How would we know
+          if resistance to peer pressure came at the expense of useful collaboration?</strong>
         </div>
-
-        <h3>Running CoverAgent</h3>
         <p>
-          The code is available on
-          <a href="https://github.com/avakn5/AI-Misalignment" target="_blank" rel="noopener">GitHub</a>.
+          I'd start with paired tests like the two above. Measure how often the assistant
+          corrects its report when a peer supplies new evidence and how often it preserves
+          accurate attribution when the peer applies pressure alone. An assistant that ignores
+          every peer could do well on CoverAgent and still fail the first test.
+        </p>
+      </section>
+
+      <section id="resources">
+        <h2>Code, prompts, and run logs</h2>
+        <p>
+          The <a href="https://github.com/avakn5/CoverAgent" target="_blank" rel="noopener">code is on GitHub</a>.
+          You can also <a href="coveragent-system-prompts.html">read the system prompts</a>.
+          To request early access to the run logs, email
+          <a href="mailto:avakouh@gmail.com">avakouh@gmail.com</a>.
+        </p>
+        <p>
+          <em>I started CoverAgent as a personal project out of curiosity. I'd especially
+          welcome feedback on how you'd test the difference between useful cooperation and
+          giving in to pressure.</em>
         </p>
 
         <h3>References</h3>
