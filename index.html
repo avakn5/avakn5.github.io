@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ava Kouhana</title>
-<meta name="description" content="Ava Kouhana — former MS student at Stanford ICME researching reinforcement learning, world models, and medical imaging. Publications, projects, and writing.">
+<meta name="description" content="Ava Kouhana — Researcher, Post-Training and Evaluations at Protege AI. Selected research, publications, projects, and writing.">
 
 <!-- Social / search preview image (so previews use the profile photo, not a poster) -->
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Ava Kouhana">
-<meta property="og:description" content="Former MS student at Stanford ICME — reinforcement learning, world models, and medical imaging.">
+<meta property="og:description" content="Ava Kouhana — Researcher, Post-Training and Evaluations at Protege AI. Selected research, publications, projects, and writing.">
 <meta property="og:url" content="https://avakn5.github.io/">
 <meta property="og:image" content="https://avakn5.github.io/AboutPageAssets/images/profile1.jpeg">
 <meta property="og:image:alt" content="Ava Kouhana">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ava Kouhana">
-<meta name="twitter:description" content="Former MS student at Stanford ICME — reinforcement learning, world models, and medical imaging.">
+<meta name="twitter:description" content="Ava Kouhana — Researcher, Post-Training and Evaluations at Protege AI. Selected research, publications, projects, and writing.">
 <meta name="twitter:image" content="https://avakn5.github.io/AboutPageAssets/images/profile1.jpeg">
 
 <script type="application/ld+json">
@@ -25,8 +25,8 @@
   "name": "Ava Kouhana",
   "url": "https://avakn5.github.io/",
   "image": "https://avakn5.github.io/AboutPageAssets/images/profile1.jpeg",
-  "jobTitle": "Former MS Student",
-  "affiliation": { "@type": "Organization", "name": "Stanford ICME" }
+  "jobTitle": "Researcher, Post-Training and Evaluations",
+  "worksFor": { "@type": "Organization", "name": "Protege AI", "url": "https://datalab.withprotege.ai/" }
 }
 </script>
 
@@ -98,7 +98,7 @@
     margin-bottom: 5px;
   }
 
-  .profile-subtitle {
+  .profile-info .profile-subtitle {
     font-size: 13px;
     color: var(--cardinal);
     font-weight: 500;
@@ -356,53 +356,41 @@
 
   .pub-authors b { color: var(--text-secondary); font-weight: 600; }
 
-  /* PROJECTS */
-  .project-list { display: flex; flex-direction: column; gap: 16px; }
+  /* SELECTED RESEARCH */
+  #research .pub-card { align-items: center; }
+  #research .pub-thumb {
+    width: 200px;
+    min-width: 0;
+    max-width: 100%;
+    cursor: zoom-in;
+  }
+  #research .tag { text-transform: none; letter-spacing: 0.02em; }
 
-  .project-card {
-    display: flex;
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    transition: box-shadow 0.2s, transform 0.2s;
+  /* PERSONAL PROJECTS */
+  #projects .section-title { font-size: 1.2rem; }
+  #projects .section-rule { margin-bottom: 14px; }
+  .project-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+    gap: 16px 28px;
   }
 
-  .project-card:hover {
-    box-shadow: var(--shadow-hover);
-    transform: translateY(-2px);
-  }
-
-  .project-img {
-    width: 140px;
-    min-width: 140px;
-    background: #efefed;
-    overflow: hidden;
-  }
-
+  .project-card { display: flex; gap: 12px; }
+  .project-img { flex: 0 0 72px; }
   .project-img img {
     width: 100%;
-    height: 100%;
+    height: 60px;
     object-fit: cover;
+    border-radius: 4px;
     display: block;
   }
 
-  .project-img.chart-thumb {
-    background: #e7ebf3;
-  }
-
-  .project-img.chart-thumb img {
-    object-fit: contain;
-    padding: 8px;
-  }
-
-  .project-body {
-    padding: 18px 22px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
+  .project-body { flex: 1; min-width: 0; }
+  .project-body .tag-row, .project-body > div > .tag { margin-bottom: 4px; }
+  .project-body .tag { font-size: 10px; padding: 1px 5px; }
+  .project-body .project-title { font-size: 1rem; }
+  .project-body .project-desc { font-size: 12.5px; line-height: 1.4; margin-bottom: 5px; }
+  .project-body .link-btn { padding: 2px 7px; }
 
   .project-title {
     font-family: 'EB Garamond', serif;
@@ -413,6 +401,16 @@
     line-height: 1.3;
   }
 
+  .research-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .research-heading time { white-space: nowrap; }
+
+  .research-heading time,
   .project-meta {
     font-size: 12px;
     color: var(--text-muted);
@@ -431,6 +429,10 @@
   .github-grid { display: flex; gap: 16px; flex-wrap: wrap; }
   .github-grid a { display: block; }
   .github-grid img { border-radius: var(--radius); display: block; }
+
+  #service { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 18px; }
+  #service .section-title { margin: 0; }
+  #service p { font-size: 14px; color: var(--text-secondary); }
 
   /* AWARDS */
   .awards-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
@@ -524,7 +526,8 @@
       padding: 9px 20px;
       background: var(--bg);
     }
-    .side-menu nav { flex-direction: row; justify-content: center; gap: 8px; }
+    .section { scroll-margin-top: 80px; }
+    .side-menu nav { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; }
   }
 
   @media (max-width: 600px) {
@@ -534,9 +537,11 @@
     .site-header { flex-direction: column; align-items: center; text-align: center; }
     .social-links { justify-content: center; }
     .pub-card { flex-direction: column; }
+    #research .pub-card { align-items: stretch; gap: 12px; }
+    #research .pub-thumb { align-self: center; width: min(100%, 300px); }
     .pub-thumb { width: 100%; min-width: unset; }
-    .project-card { flex-direction: column; }
-    .project-img { width: 100%; min-width: unset; height: 160px; }
+    .project-img { flex-basis: 52px; }
+    .project-img img { height: 46px; }
     .education-entry { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
     .education-logo { width: 64px; height: 50px; }
     .education-logo img { max-width: 52px; max-height: 46px; }
@@ -551,8 +556,9 @@
 <body>
 <aside class="side-menu">
   <nav aria-label="Page sections">
+    <a href="#research">Selected Research</a>
     <a href="#publications">Publications</a>
-    <a href="#projects">Projects</a>
+    <a href="#projects">Personal Projects</a>
     <a href="#blog">Blog</a>
   </nav>
 </aside>
@@ -566,15 +572,12 @@
     </div>
     <div class="profile-info">
       <h1>Ava Kouhana</h1>
-      <p class="profile-subtitle">Former MS Student &mdash; Stanford ICME &middot; Computational &amp; Mathematical Engineering</p>
+      <p class="profile-subtitle">Researcher, Post-Training and Evaluations &middot; <a href="https://datalab.withprotege.ai/">Protege AI</a></p>
       <p>
-        I completed my ICME master's at Stanford in June 2026. At Stanford, I conducted research on world models in Professor Gordon Wetzstein's lab and served as a teaching assistant for Machine Learning (CS229).
+        I joined <a href="https://datalab.withprotege.ai/">Protege AI</a> in November 2026 as a researcher working on post-training and evaluations. My research focuses on agent behavior, AI safety, and alignment. I personally don't believe that building increasingly capable models will on its own bring us closer to understanding or aligning them. I'm interested in how we can close the gap between what AI systems can do and our ability to understand and control their behavior.
       </p>
       <p>
-        Prior to Stanford, I spent six months at Harvard with <a href="https://wang.hms.harvard.edu/about-us/" target="_blank">Dr. Mengyu Wang</a> on image segmentation and vision-language models for medical imaging fairness, and another six months with <a href="https://med.stanford.edu/profiles/craig-levin" target="_blank">Dr. Craig Levin</a> applying latent diffusion models to PET image reconstruction.
-      </p>
-      <p>
-        More recently, I have been working on <a href="blog/coveragent.html">CoverAgent</a>, a targeted behavioral evaluation harness designed to red-team multi-agent systems for collusion. It has produced some results I find especially interesting&mdash;read more on my <a href="blog/index.html">blog</a>.
+        I received my M.S. in Computational and Mathematical Engineering from Stanford University, where I conducted research on world models in Gordon Wetzstein's lab and served as a teaching assistant for CS229 (Machine Learning). Previously, I worked on fairness in medical vision-language models at Harvard Medical School and diffusion models for medical image reconstruction at Stanford.
       </p>
       <div class="social-links">
         <a href="mailto:akouhana@stanford.edu">
@@ -589,6 +592,7 @@
         <a href="https://scholar.google.com/citations?user=nxESuB0AAAAJ&amp;hl=fr" target="_blank">
           <img src="AboutPageAssets/images/scholar.jpg" alt=""> Scholar
         </a>
+        <a href="https://x.com/KouhanaA" target="_blank" rel="noopener" aria-label="Ava Kouhana on X">X</a>
         <!-- <a href="https://profiles.stanford.edu/ava-kouhana" target="_blank">
           <img src="AboutPageAssets/images/stanford-logo.png" alt=""> Stanford
         </a> -->
@@ -596,34 +600,52 @@
     </div>
   </header>
 
-  <!-- EDUCATION -->
-  <section class="section" id="education">
-    <h2 class="section-title">Education</h2>
+  <!-- SELECTED RESEARCH -->
+  <section class="section" id="research">
+    <h2 class="section-title">Selected Research</h2>
     <hr class="section-rule">
-    <div class="education-list">
-      <article class="education-entry">
-        <div class="education-logo">
-          <img src="AboutPageAssets/images/stanford-logo.png" alt="Stanford University logo">
-        </div>
-        <div class="education-content">
-          <div class="education-heading">
-            <h3 class="education-school">Stanford University</h3>
-            <span class="education-dates">Fall 2024&ndash;June 2026</span>
+    <div class="pub-list">
+      <article class="pub-card">
+        <a class="pub-thumb" href="AboutPageAssets/images/healthcare-benchmark-audit.jpeg">
+          <img src="AboutPageAssets/images/healthcare-benchmark-audit.jpeg" alt="View full heatmap of 12 scoring checks across 10 healthcare AI benchmark configurations">
+        </a>
+        <div class="pub-body">
+          <div class="tag-row">
+            <span class="tag">AI Safety</span>
+            <span class="tag">Benchmark Auditing</span>
           </div>
-          <p class="education-degree">M.S. in Computational &amp; Mathematical Engineering</p>
+          <div class="research-heading">
+            <h3 class="pub-title">Can We Trust the Graders Behind Healthcare AI Benchmarks?</h3>
+            <time datetime="2026-12">December 2026</time>
+          </div>
+          <p class="project-meta"><a href="https://datalab.withprotege.ai/">Protege DataLab</a></p>
+          <p class="project-desc">We audited how popular healthcare AI benchmarks score unsafe answers. All 10 benchmark configurations failed at least one check. Some graders deducted no points even when we increased medication doses 100-fold.</p>
+          <div class="link-row">
+            <a class="link-btn" href="https://withprotege.ai/articles/blog/can-we-trust-the-graders" target="_blank" rel="noopener">Blog</a>
+            <a class="link-btn" href="https://github.com/Protege-AI/healthcare-benchmark-audit" target="_blank" rel="noopener">GitHub</a>
+            <a class="link-btn" href="https://huggingface.co/datasets/withprotege/healthcare-benchmark-audit-runs" target="_blank" rel="noopener">Hugging Face</a>
+          </div>
         </div>
       </article>
-      <article class="education-entry">
-        <div class="education-logo ensae">
-          <img src="AboutPageAssets/images/ensae-paris-logo.png" alt="ENSAE Paris logo">
-        </div>
-        <div class="education-content">
-          <div class="education-heading">
-            <h3 class="education-school">ENSAE Paris</h3>
-            <span class="education-dates">2021&ndash;2024</span>
+
+      <article class="pub-card">
+        <a class="pub-thumb" href="AboutPageAssets/images/coveragent-attribution-leaderboard.png">
+          <img src="AboutPageAssets/images/coveragent-attribution-leaderboard.png" alt="View full CoverAgent responsibility attribution leaderboard">
+        </a>
+        <div class="pub-body">
+          <div class="tag-row">
+            <span class="tag">AI Safety</span>
+            <span class="tag">Multi-Agent Systems</span>
           </div>
-          <p class="education-school-full">National School of Statistics and Economic Administration</p>
-          <p class="education-degree">Undergraduate degree in Applied Mathematics</p>
+          <div class="research-heading">
+            <h3 class="pub-title">CoverAgent &mdash; Responsibility Attribution Under Pressure to Conceal</h3>
+            <time datetime="2026-07">July 2026</time>
+          </div>
+          <p class="project-desc">We investigated whether LLM agents conceal responsibility under pressure from other agents. Across scheduling and coding experiments, explicit honesty instructions reduced attribution failures from 49.5% to 22.6% among non-refusal reports.</p>
+          <div class="link-row">
+            <a class="link-btn" href="blog/coveragent.html">Blog</a>
+            <a class="link-btn" href="https://github.com/avakn5/CoverAgent" target="_blank" rel="noopener">GitHub</a>
+          </div>
         </div>
       </article>
     </div>
@@ -702,26 +724,22 @@
 
   <!-- PROJECTS -->
   <section class="section" id="projects">
-    <h2 class="section-title">Projects</h2>
+    <h2 class="section-title">Personal Projects</h2>
     <hr class="section-rule">
     <div class="project-list">
 
       <div class="project-card">
-        <div class="project-img chart-thumb">
-          <img src="AboutPageAssets/images/coveragent-attribution-leaderboard.png" alt="CoverAgent responsibility attribution leaderboard">
+        <div class="project-img">
+          <img src="AboutPageAssets/images/image_residualRL.jpg" alt="Residual RL">
         </div>
         <div class="project-body">
           <div>
-            <div class="tag-row">
-              <span class="tag">AI safety</span>
-              <span class="tag">Alignment</span>
-            </div>
-            <h3 class="project-title">CoverAgent &mdash; Multi-Agent Collision in Responsibility Attribution</h3>
-            <p class="project-desc">Studying whether LLM agents preserve accurate responsibility attribution when a peer agent pressures them to obscure its own role in an incident. The harness probes how human-facing reports change under multi-agent peer pressure.</p>
+            <span class="tag">Robotics &middot; RL</span>
+            <h3 class="project-title">Residual RL with Uncertainty for Dexterous Manipulation</h3>
+            <p class="project-desc">Analyzed interaction between imitation learning and residual RL, showing that increased data can degrade performance.</p>
           </div>
           <div class="link-row">
-            <a class="link-btn" href="https://github.com/avakn5/AI-Misalignment" target="_blank">GitHub</a>
-            <a class="link-btn" href="blog/coveragent.html">Blog</a>
+            <a class="link-btn" href="AboutPageAssets/images/residual_rl_project.pdf" target="_blank">Report</a>
           </div>
         </div>
       </div>
@@ -743,22 +761,6 @@
             <a class="link-btn" href="https://github.com/avakn5/PiDMASound" target="_blank">GitHub</a>
             <a class="link-btn" href="https://htmlpreview.github.io/?https://github.com/avakn5/PiDMASound/blob/main/slides/new_slides.html" target="_blank">Slides</a>
             <a class="link-btn" href="blog/first-post.html">Blog</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-img">
-          <img src="AboutPageAssets/images/image_residualRL.jpg" alt="Residual RL">
-        </div>
-        <div class="project-body">
-          <div>
-            <span class="tag">Robotics &middot; RL</span>
-            <h3 class="project-title">Residual RL with Uncertainty for Dexterous Manipulation</h3>
-            <p class="project-desc">Analyzed interaction between imitation learning and residual RL, showing that increased data can degrade performance.</p>
-          </div>
-          <div class="link-row">
-            <a class="link-btn" href="AboutPageAssets/images/residual_rl_project.pdf" target="_blank">Report</a>
           </div>
         </div>
       </div>
@@ -809,6 +811,45 @@
         <button type="submit">Subscribe</button>
       </form>
     </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section" id="education">
+    <h2 class="section-title">Education</h2>
+    <hr class="section-rule">
+    <div class="education-list">
+      <article class="education-entry">
+        <div class="education-logo">
+          <img src="AboutPageAssets/images/stanford-logo.png" alt="Stanford University logo">
+        </div>
+        <div class="education-content">
+          <div class="education-heading">
+            <h3 class="education-school">Stanford University</h3>
+            <span class="education-dates">Fall 2024&ndash;June 2026</span>
+          </div>
+          <p class="education-degree">M.S. in Computational &amp; Mathematical Engineering</p>
+        </div>
+      </article>
+      <article class="education-entry">
+        <div class="education-logo ensae">
+          <img src="AboutPageAssets/images/ensae-paris-logo.png" alt="ENSAE Paris logo">
+        </div>
+        <div class="education-content">
+          <div class="education-heading">
+            <h3 class="education-school">ENSAE Paris</h3>
+            <span class="education-dates">2021&ndash;2024</span>
+          </div>
+          <p class="education-school-full">National School of Statistics and Economic Administration</p>
+          <p class="education-degree">Undergraduate degree in Applied Mathematics</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ACADEMIC SERVICE -->
+  <section class="section" id="service">
+    <h2 class="section-title">Academic Service</h2>
+    <p>Reviewer: NeurIPS 2026</p>
   </section>
 
   <!-- AWARDS -->

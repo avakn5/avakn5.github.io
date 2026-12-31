@@ -1,5 +1,11 @@
-# Private blog drafts — never published
-blog/drafts/
+# Private blog drafts
+/blog/drafts/
 
-# macOS clutter
+# macOS metadata and editor backups
 .DS_Store
+._*
+*.swp
+*~
+
+# Local source video. The blog serves the MP4.
+/AboutPageAssets/images/IMG_2903.mov
